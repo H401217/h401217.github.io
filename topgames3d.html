@@ -115,18 +115,35 @@
 
     <script>
         
+        function sec2tim(num) {
+            let tim = num/10
+            let sec = (tim%60).toFixed(1)
+            let min = ((tim-tim%60)/60).toString()
+            let str = ('00').substring(0,2-min.length)+min+":"+('00').substring(0,4-sec.length)+sec
+            return str
+        }
+
         function updateDat(datos) {
             let tabla = JSON.parse(decodeURIComponent(datos))
             var str = ""
             console.log(tabla.ps.length)
             let Table = document.getElementById("likescontent")
+            let game = document.getElementById("minigame").value
+
             for (let c=0;c<=tabla.ps.length-1;c++) {
                 let player = tabla.ps[c]
+                let score
+                if (game==value) {
+                    score = sec2tim(player.i1)
+                } else {
+                    score = player.i1
+                }
+
                 /*
                 console.log(str,c)
                 str = str + tabla.items[c].n + " (Likes: " + tabla.items[c].nL + "; ID: " + tabla.items[c].i + ")" + "<br>"
                 str = str.toString()*/
-                str = str + `<tr><td>${c+1}</td> <td><a href="./visitpou3d.html?id=${player.id}">${player.id}</a></td> <td>${player.nk}</td> <td>${player.nL}</td> <td>${player.i1}</td></tr>`
+                str = str + `<tr><td>${c+1}</td> <td><a href="./visitpou3d.html?id=${player.id}">${player.id}</a></td> <td>${player.nk}</td> <td>${player.nL}</td> <td>${score}</td></tr>`
             };
             //console.log("escaped")
             console.log(str)
