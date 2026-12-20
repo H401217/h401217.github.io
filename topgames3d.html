@@ -133,8 +133,8 @@
             for (let c=0;c<=tabla.ps.length-1;c++) {
                 let player = tabla.ps[c]
                 let score
-                if (game==value) {
-                    score = sec2tim(player.i1)
+                if (game=="W") {
+                    score = sec2tim(parseFloat(player.i1))
                 } else {
                     score = player.i1
                 }
