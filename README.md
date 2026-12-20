@@ -4,4 +4,4 @@ if you see this text then you probably got here from my [yt channel](https://www
 
 you can also visit my pou, my username is H401217
 
-[Pou Rig (test)](./pourig.html) | [Pou blender Rig](https://www.mediafire.com/file/2idvtjx7lupvz04/definitive_pou.blend/file) | [Pou and Pou 3D api docs](./docs/index.md) | [Top Likes (Pou 1)](./toplikes.html) | [Top Likes (Pou 3D)](./toplikes3d.html)
+[Pou Rig (test)](./pourig.html) | [Pou blender Rig](https://www.mediafire.com/file/2idvtjx7lupvz04/definitive_pou.blend/file) | [Pou and Pou 3D api docs](./docs/index.md) | [Top Likes (Pou 1)](./toplikes.html) | [Top Likes (Pou 3D)](./toplikes3d.html) | [Leaderboard (Pou 1)](./topgames.html) | [Leaderboard (Pou 3D)](./topgames3D.html)

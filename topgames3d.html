@@ -1,0 +1,359 @@
+<!--- this was vibe coded i guess--->
+<html>
+    <head>
+        <title>Pou 3D leaderboard</title>
+        <meta name="description" content="See Pou 3D minigames leaderboard, inside your browser!" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <a href="./">Go back</a>
+        <h1>Minigames leaderboard:</h1>
+        <a href="./topgames.html">Click here to see Pou 2D minigame leaderboard</a><br><br>
+        Select minigame<br>
+        <select id="minigame">
+            <option value="1">Sky Jump</option>
+            <option value="2">Mine Ride</option>
+            <option value="3">Food Drop</option>
+            <option value="6">Pou Popper</option>
+            <option value="7">Color Match</option>
+            <option value="8">Color Tap</option>
+            <option value="9">Match Tap</option>
+            <option value="A">Sad Tap</option>
+            <option value="B">Word Find</option>
+            <option value="C">Connect</option>
+            <option value="D">Food Swap</option>
+            <option value="E">Memory</option>
+            <option value="F">Cliff Jump</option>
+            <option value="G">Avalanche</option>
+            <option value="H">Hill Drive</option>
+            <option value="I">Cliff Dash</option>
+            <option value="L">Jet Pou</option>
+            <option value="N">Find Pou</option>
+            <option value="O">Cannon</option>
+            <option value="Q">Tumble</option>
+            <option value="R">Sky Hop</option>
+            <option value="S">Water Hop</option>
+            <option value="V">Whack-a-Pou</option>
+            <option value="W">Pou Sweeper</option>
+            <option value="b">Pet Walk</option>
+            <option value="c">Fruit Basket</option>
+            <option value="d">Escape</option>
+            <option value="e">Corn Attack</option>
+            <option value="f">Tree Jump</option>
+            <option value="i">Fruit Frenzy</option>
+            <option value="n">Hoops</option>
+        </select><br><br>
+
+
+        <div id="gamemode">Select game mode<br></div>
+        <select id="gamemode1">
+            <option value="2">Updated score</option>
+            <option value="1">Old score</option>
+        </select>
+        <select id="gamemode2">
+            <option value="1">Grass</option>
+            <option value="2">Asphalt</option>
+            <option value="3">Snow</option>
+            <option value="4">Sand</option>
+            <option value="5">Moon</option>
+            <option value="6">Mud</option>
+            <option value="7">Saturn</option>
+            <option value="8">Wasteland</option>
+        </select>
+        <select id="gamemode3">
+            <option value="4">Small (no guessing)</option>
+            <option value="1">Small (with guessing)</option>
+            <option value="5">Medium (no guessing)</option>
+            <option value="2">Medium (with guessing)</option>
+            <option value="6">Hard (no guessing)</option>
+            <option value="3">Hard (with guessing)</option>
+        </select>
+        <select id="gamemode4">
+            <option value="1">Parking Lot</option>
+            <option value="2">Box Office</option>
+            <option value="3">Snack Bar</option>
+            <option value="4">Auditorium</option>
+        </select>
+
+        Select time type<br>
+        <select id="timetype">
+            <option value="tpW">Week</option>
+            <option value="tpM">Month</option>
+            <option value="tpA">All time</option>
+        </select><br><br>
+
+        <div id="monthA" hidden>
+            Select Month
+            <input id="monthB" type="month" required>
+        </div>
+
+        <div id="weekA">
+            Select Week
+            <input id="weekB"type="week" required>
+        </div>
+
+        <br>
+
+        <button id="send">Search</button>
+
+        <br><br>
+        <p id="nombre">Press search to fetch leaderboard data</p>
+        <table hidden=true id="maintable">
+            <thead>
+                <th>Position</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Likes</th>
+                <th>Score</th>
+            </thead>
+            <tbody id="likescontent"></tbody>
+        </table>
+<br>Powered by Vercel and Pou API <br><br>
+        Issue/suggestion? <a href="https://github.com/H401217/h401217.github.io/issues">Click here</a>
+    </body>
+
+
+    <script>
+        
+        function updateDat(datos) {
+            let tabla = JSON.parse(decodeURIComponent(datos))
+            var str = ""
+            console.log(tabla.ps.length)
+            let Table = document.getElementById("likescontent")
+            for (let c=0;c<=tabla.ps.length-1;c++) {
+                let player = tabla.ps[c]
+                /*
+                console.log(str,c)
+                str = str + tabla.items[c].n + " (Likes: " + tabla.items[c].nL + "; ID: " + tabla.items[c].i + ")" + "<br>"
+                str = str.toString()*/
+                str = str + `<tr><td>${c+1}</td> <td><a href="./visitpou3d.html?id=${player.id}">${player.id}</a></td> <td>${player.nk}</td> <td>${player.nL}</td> <td>${player.i1}</td></tr>`
+            };
+            //console.log("escaped")
+            console.log(str)
+            Table.innerHTML = str
+            if (tabla.ps.length > 0) {
+                document.getElementById("maintable").hidden = false
+                document.getElementById("nombre").hidden = true
+            } else {
+                document.getElementById("maintable").hidden = true
+                document.getElementById("nombre").hidden = false
+                document.getElementById("nombre").innerHTML = "Nothing found ¯\\_(ツ)_/¯"
+            }
+        }
+
+        function getDataXHR(url) {
+    const xhr = new XMLHttpRequest();
+
+    xhr.open('GET', url, true); // true = asynchronous
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) { // Request completed
+            if (xhr.status >= 200 && xhr.status < 400) {
+                try {
+                    const data = JSON.parse(decodeURIComponent(xhr.responseText));
+                    updateDat(xhr.responseText)
+                    console.log("Data received:", data);
+                } catch (e) {
+                    console.error("Error parsing JSON:", e.message, xhr.responseText);
+                    document.getElementById("nombre").innerHTML = "Parsing error:" + e.message
+                }
+            } else {
+                if (xhr.responseURL) {
+                 //getDataXHR(xhr.responseURL)   //idk what to do
+                } else {
+                console.error(`HTTP error! Status: ${xhr.status}`);
+                if (xhr.status === 0) {
+                    document.getElementById("nombre").innerHTML = "Proxy error: The proxy probably got rate-limited (Pou API doesn't have a CORS header, so I cannot make a direct request to servers). You can alternatively visit the direct pou API: http://app.pou.me/ajax/site/top_likes?_r=300&_a=1&_c=1"
+                } else {
+                  document.getElementById("nombre").innerHTML = "Proxy error:" + xhr.statusText + "(" + xhr.status + ")" + '</br>See <a href="http://app.pou.me/ajax/site/top_likes?_r=300&_a=1&_c=1">Direct link (http://app.pou.me/ajax/site/top_likes?_r=300&_a=1&_c=1)</a> <br>The proxy we use (Vercel) doesnt work right now, we previously used CodeTabs but it has been ratelimited xd'
+                }
+                }
+            }
+        }
+    };
+
+    xhr.onerror = function () {
+        console.error("Network error occurred.");
+    };
+
+    xhr.send(null); // Send request
+}
+    function update() {
+        let timetype = document.getElementById("timetype").value
+        switch (timetype) {
+            case "tpW":
+                document.getElementById("weekA").style.display = "block";
+                document.getElementById("monthA").style.display = "none";
+                break;
+            case "tpM":
+                document.getElementById("weekA").style.display = "none";
+                document.getElementById("monthA").style.display = "block";
+                break;
+            default:
+                document.getElementById("weekA").style.display = "none";
+                document.getElementById("monthA").style.display = "none";
+                break;
+        }
+    };
+    update();
+
+    //copypasta
+    function weeksInBetween(startYear, startWeek, endYear, endWeek) {
+    let diff = 0
+    for (let i = startYear; i < endYear; i++) {
+        const has53Weeks = isISOLeapYear(i)
+        if (has53Weeks) {
+            diff += 53
+        } else {
+            diff += 52
+        }
+    }
+
+    return (diff += endWeek - --startWeek)
+    /* 
+        the '--startWeek' makes sure the starting week
+        is not subtracted from the result, because you
+        want the result to be inclusive'
+        
+    */
+}
+
+function isISOLeapYear(year) {
+    const startsWithThursday =
+        new Date(year, 0, 1).toString().split(' ')[0] === 'Thu'
+    const endsWithThursday =
+        new Date(year, 11, 31).toString().split(' ')[0] === 'Thu'
+
+    if (startsWithThursday || endsWithThursday) {
+        return true
+    }
+
+    return false
+}
+
+    function num2let(num) {
+        console.log(num)
+        let str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+        return str.substring(num-1,num)
+    }
+
+    function update2() {
+
+        let url = "https://h40cors.vercel.app/api/top?req=3d&"
+        let year0 = 2025
+        let week0 = 49
+
+        let game = document.getElementById("minigame").value
+        let week1 = document.getElementById("weekB").value
+        let month1 = document.getElementById("monthB").value
+        let timetype = document.getElementById("timetype").value
+        let split
+        let year
+        let gamemode = "1"
+
+
+        document.getElementById("maintable").hidden = true
+        document.getElementById("nombre").hidden = false
+        document.getElementById("nombre").innerHTML = "Fetching..."
+
+        switch (game) {
+            case "H":
+                gamemode = document.getElementById("gamemode2").value
+                break;
+            case "W":
+                gamemode = document.getElementById("gamemode3").value
+                break;
+            case "e":
+                gamemode = document.getElementById("gamemode4").value
+                break;
+            case "O":
+            case "V":
+            case "c":
+                gamemode = document.getElementById("gamemode1").value
+                break;
+        }
+
+        switch (timetype) {
+            case "tpW":
+                if (week1=='') {document.getElementById("nombre").innerHTML = "Please fill the form above."; return;};
+                split = week1.split("-");
+                //year = parseInt(split[0]);
+                let week = parseInt(split[1].substring(1));
+                //let weekPou = weeksInBetween(year0,week0,year,week)-3
+
+                weekPou = week
+                weekPou = num2let(weekPou+1)
+                console.log(weekPou)
+                getDataXHR(url+`gID=${game}_${gamemode}&time=tpW&date=1${weekPou}`)
+                break;
+            case "tpM":
+                if (month1=='') {document.getElementById("nombre").innerHTML = "Please fill the form above."; return;};
+                split = month1.split("-")
+                //year = parseInt(split[0])
+                let month = parseInt(split[1])
+                let monthPou = num2let(month+1)
+                console.log(monthPou)
+                getDataXHR(url+`gID=${game}_${gamemode}&time=tpM&date=1${monthPou}`)
+                break;
+            default: //alltime
+                document.getElementById("weekA").style.display = "none";
+                document.getElementById("monthA").style.display = "none";
+                getDataXHR(url+`gID=${game}_${gamemode}&time=tpA`)
+                break;
+        }
+    };
+
+    function update3() {
+        let game = document.getElementById("minigame").value
+        document.getElementById("gamemode").style.display = "block";
+        switch (game) {
+            case "H":
+                document.getElementById("gamemode1").style.display = "none";
+                document.getElementById("gamemode2").style.display = "block";
+                document.getElementById("gamemode3").style.display = "none";
+                document.getElementById("gamemode4").style.display = "none";
+                break;
+            case "W":
+                document.getElementById("gamemode1").style.display = "none";
+                document.getElementById("gamemode2").style.display = "none";
+                document.getElementById("gamemode3").style.display = "block";
+                document.getElementById("gamemode4").style.display = "none";
+                break;
+            case "e":
+                document.getElementById("gamemode1").style.display = "none";
+                document.getElementById("gamemode2").style.display = "none";
+                document.getElementById("gamemode3").style.display = "none";
+                document.getElementById("gamemode4").style.display = "block";
+                break;
+            case "O":
+            case "V":
+            case "c":
+                document.getElementById("gamemode1").style.display = "block";
+                document.getElementById("gamemode2").style.display = "none";
+                document.getElementById("gamemode3").style.display = "none";
+                document.getElementById("gamemode4").style.display = "none";
+                break;
+            default:
+                document.getElementById("gamemode1").style.display = "none";
+                document.getElementById("gamemode2").style.display = "none";
+                document.getElementById("gamemode3").style.display = "none";
+                document.getElementById("gamemode4").style.display = "none";
+                document.getElementById("gamemode").style.display = "none";
+                break;
+        }
+    }
+    update3()
+
+    document.getElementById("timetype").addEventListener("change", update)
+    document.getElementById("minigame").addEventListener("change", update3)
+    document.getElementById("send").addEventListener("click", update2)
+
+// Example usage
+//https://h40cors-drlv291gq-h40dev.vercel.app/api
+    //getDataXHR(`https://h40cors-6isp3nkmj-h40dev.vercel.app/api?req=toplikes3d`);
+    window.addEventListener('DOMContentLoaded', (event) => {
+        document.getElementById("weekB").valueAsDate = new Date();
+        document.getElementById("monthB").valueAsDate = new Date();
+    });
+    </script>
+</html>
